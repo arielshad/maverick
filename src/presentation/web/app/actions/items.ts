@@ -2,6 +2,8 @@
 
 import { resolve } from '@/lib/server-container';
 import type { ItemUseCases } from '@/application/use-cases/items/item.use-cases';
+import type { UpdateItemInput } from '@/application/use-cases/items/item.use-cases';
+import type { ItemStatus } from '@/domain/generated/output';
 
 export async function createItem(input: { title: string; description?: string }) {
   const useCase = resolve<ItemUseCases>('ItemUseCases');
@@ -23,7 +25,11 @@ export async function updateItem(
   input: { title?: string; description?: string; status?: string }
 ) {
   const useCase = resolve<ItemUseCases>('ItemUseCases');
-  return useCase.update(id, input);
+  const updateInput: UpdateItemInput = {
+    ...input,
+    status: input.status as ItemStatus | undefined,
+  };
+  return useCase.update(id, updateInput);
 }
 
 export async function deleteItem(id: string) {

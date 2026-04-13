@@ -1,8 +1,9 @@
 /**
- * @shepai/cli - Autonomous AI Native SDLC Platform
+ * Clean Architecture TypeScript Boilerplate
  *
- * Automate the development cycle from idea to deploy.
+ * Main entry point - re-exports public API.
  */
 
-export type { VersionInfo } from '@/domain/value-objects/version-info.js';
-export { DEFAULT_VERSION_INFO } from '@/domain/value-objects/version-info.js';
+export { ItemUseCases } from '@/application/use-cases/items/item.use-cases.js';
+export type { Item, ItemStatus } from '@/domain/generated/output.js';
+export { initializeContainer, resolve, container } from '@/infrastructure/index.js';

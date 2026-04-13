@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import Database from 'better-sqlite3';
 import { SqliteItemRepository } from '@/infrastructure/repositories/sqlite-item.repository';
-import type { Item } from '@/domain/generated/output';
+import { type Item, ItemStatus } from '@/domain/generated/output';
 
 describe('SqliteItemRepository', () => {
   let db: Database.Database;
@@ -31,7 +31,7 @@ describe('SqliteItemRepository', () => {
       id: 'test-1',
       title: 'Test Item',
       description: 'A test item',
-      status: 'draft',
+      status: ItemStatus.draft,
       createdAt: new Date('2026-01-01'),
       updatedAt: new Date('2026-01-01'),
     };
@@ -48,14 +48,14 @@ describe('SqliteItemRepository', () => {
     const item1: Item = {
       id: '1',
       title: 'A',
-      status: 'draft',
+      status: ItemStatus.draft,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
     const item2: Item = {
       id: '2',
       title: 'B',
-      status: 'active',
+      status: ItemStatus.active,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
@@ -71,13 +71,18 @@ describe('SqliteItemRepository', () => {
     const item: Item = {
       id: '1',
       title: 'Old',
-      status: 'draft',
+      status: ItemStatus.draft,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
     await repo.create(item);
 
-    await repo.update({ ...item, title: 'New', status: 'active', updatedAt: new Date() });
+    await repo.update({
+      ...item,
+      title: 'New',
+      status: ItemStatus.active,
+      updatedAt: new Date(),
+    });
 
     const found = await repo.findById('1');
     expect(found!.title).toBe('New');
@@ -88,7 +93,7 @@ describe('SqliteItemRepository', () => {
     const item: Item = {
       id: '1',
       title: 'Delete me',
-      status: 'draft',
+      status: ItemStatus.draft,
       createdAt: new Date(),
       updatedAt: new Date(),
     };

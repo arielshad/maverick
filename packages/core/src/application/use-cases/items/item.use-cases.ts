@@ -1,15 +1,15 @@
-import type { Item } from '../../../domain/generated/output.js';
+import { type Item, ItemStatus } from '../../../domain/generated/output.js';
 import type { IItemRepository } from '../../ports/output/item-repository.port.js';
 
-interface CreateItemInput {
+export interface CreateItemInput {
   title: string;
   description?: string;
 }
 
-interface UpdateItemInput {
+export interface UpdateItemInput {
   title?: string;
   description?: string;
-  status?: Item['status'];
+  status?: ItemStatus;
 }
 
 export class ItemUseCases {
@@ -21,7 +21,7 @@ export class ItemUseCases {
       id: crypto.randomUUID(),
       title: input.title,
       description: input.description,
-      status: 'draft',
+      status: ItemStatus.draft,
       createdAt: now,
       updatedAt: now,
     };

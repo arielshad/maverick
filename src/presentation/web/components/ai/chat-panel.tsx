@@ -42,7 +42,9 @@ export function ChatPanel({
             role={msg.role as 'user' | 'assistant'}
             content={msg.content}
             isStreaming={
-              isLoading && msg.role === 'assistant' ? msg === messages[messages.length - 1] : null
+              isLoading && msg.role === 'assistant'
+                ? msg === messages[messages.length - 1]
+                : undefined
             }
           />
         ))}

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ItemUseCases } from '@/application/use-cases/items/item.use-cases';
 import type { IItemRepository } from '@/application/ports/output/item-repository.port';
-import type { Item } from '@/domain/generated/output';
+import { type Item, ItemStatus } from '@/domain/generated/output';
 
 describe('ItemUseCases', () => {
   let useCase: ItemUseCases;
@@ -26,13 +26,13 @@ describe('ItemUseCases', () => {
       expect(result).toMatchObject({
         title: 'Test Item',
         description: 'A test',
-        status: 'draft',
+        status: ItemStatus.draft,
       });
       expect(result.id).toBeDefined();
       expect(mockRepo.create).toHaveBeenCalledWith(
         expect.objectContaining({
           title: 'Test Item',
-          status: 'draft',
+          status: ItemStatus.draft,
         })
       );
     });
@@ -44,7 +44,7 @@ describe('ItemUseCases', () => {
         {
           id: '1',
           title: 'Item 1',
-          status: 'active',
+          status: ItemStatus.active,
           createdAt: new Date(),
           updatedAt: new Date(),
         },
@@ -61,7 +61,7 @@ describe('ItemUseCases', () => {
       const item: Item = {
         id: '1',
         title: 'Item 1',
-        status: 'draft',
+        status: ItemStatus.draft,
         createdAt: new Date(),
         updatedAt: new Date(),
       };
@@ -84,19 +84,19 @@ describe('ItemUseCases', () => {
       const existing: Item = {
         id: '1',
         title: 'Old',
-        status: 'draft',
+        status: ItemStatus.draft,
         createdAt: new Date(),
         updatedAt: new Date(),
       };
       (mockRepo.findById as ReturnType<typeof vi.fn>).mockResolvedValue(existing);
 
-      await useCase.update('1', { title: 'New', status: 'active' });
+      await useCase.update('1', { title: 'New', status: ItemStatus.active });
 
       expect(mockRepo.update).toHaveBeenCalledWith(
         expect.objectContaining({
           id: '1',
           title: 'New',
-          status: 'active',
+          status: ItemStatus.active,
         })
       );
     });
