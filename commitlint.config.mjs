@@ -20,10 +20,10 @@
  *   revert   - Revert previous commit
  *
  * Scopes (optional):
- *   specs, cli, tui, web, api, domain, agents, deployment, tsp, deps, config, dx, release, ci
+ *   shep-kit, web, api, domain, agents, tsp, deps, config, dx, release, ci
  *
  * Examples:
- *   feat(cli): add new analyze command
+ *   feat(web): add new dashboard page
  *   fix(agents): resolve memory leak in feature agent
  *   docs(tsp): update domain model documentation
  *   chore(deps): upgrade TypeSpec to v0.61
@@ -62,15 +62,11 @@ export default {
       1, // Warning, not error
       'always',
       [
-        'specs', // Feature specifications (shep-kit)
         'shep-kit', // Shep-kit skills and workflow
-        'cli', // CLI commands and interface
-        'tui', // Terminal UI
         'web', // Web UI
         'api', // API layer
         'domain', // Domain entities and services
         'agents', // AI agent system
-        'deployment', // Deployment configuration
         'tsp', // TypeSpec models
         'deps', // Dependencies
         'config', // Configuration files
