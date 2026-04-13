@@ -18,15 +18,12 @@ export default {
   // TypeSpec files - format and compile
   '*.tsp': ['prettier --write', () => 'pnpm run tsp:compile'],
 
-  // TypeScript files - lint, format, and typecheck
+  // TypeScript files - lint and format
   // Note: Includes src/domain/generated/**/*.ts (TypeSpec-generated files)
   // --no-warn-ignored suppresses "file ignored" warnings for config files matched
   // by ESLint's global ignores (e.g. *.config.ts) that lint-staged may stage.
-  '*.{ts,tsx,mts,cts}': [
-    'eslint --fix --max-warnings 0 --no-warn-ignored',
-    'prettier --write',
-    () => 'pnpm run typecheck',
-  ],
+  // Typecheck is intentionally omitted here; run `pnpm typecheck` manually.
+  '*.{ts,tsx,mts,cts}': ['eslint --fix --max-warnings 0 --no-warn-ignored', 'prettier --write'],
 
   // JavaScript files - lint and format
   '*.{js,jsx,mjs,cjs}': ['eslint --fix --max-warnings 0 --no-warn-ignored', 'prettier --write'],

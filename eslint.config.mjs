@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * ESLint Flat Config for Shep AI CLI
+ * ESLint Flat Config
  *
  * This configuration uses ESLint 9+ flat config format with TypeScript support.
  * It's designed to be scalable and maintainable for a large open source project.
@@ -171,16 +171,6 @@ export default tseslint.config(
   {
     files: ['**/*.js', '**/*.mjs', '**/*.cjs'],
     ...tseslint.configs.disableTypeChecked,
-  },
-
-  // =============================================================================
-  // CLI presentation layer - allow console statements (intentional user output)
-  // =============================================================================
-  {
-    files: ['src/presentation/cli/**/*.ts'],
-    rules: {
-      'no-console': 'off',
-    },
   },
 
   // =============================================================================

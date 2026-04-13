@@ -13,7 +13,7 @@ const sharedExclude = [
 
 const sharedResolve = {
   alias: [
-    { find: '@shepai/core', replacement: resolve(__dirname, './packages/core/src') },
+    { find: '@myapp/core', replacement: resolve(__dirname, './packages/core/src') },
     { find: '@/application', replacement: resolve(__dirname, './packages/core/src/application') },
     {
       find: '@/infrastructure',
@@ -25,7 +25,6 @@ const sharedResolve = {
     { find: '@/hooks', replacement: resolve(__dirname, './src/presentation/web/hooks') },
     { find: '@/app', replacement: resolve(__dirname, './src/presentation/web/app') },
     { find: '@/types', replacement: resolve(__dirname, './src/presentation/web/types') },
-    { find: '@cli', replacement: resolve(__dirname, './src') },
     { find: '@', replacement: resolve(__dirname, './src') },
     { find: '@tests', replacement: resolve(__dirname, './tests') },
   ],

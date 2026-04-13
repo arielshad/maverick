@@ -18,8 +18,8 @@
     "emitDecoratorMetadata": true,
     "baseUrl": ".",
     "paths": {
-      "@shepai/core": ["packages/core/src/index.ts"],
-      "@shepai/core/*": ["packages/core/src/*"],
+      "@myapp/core": ["packages/core/src/index.ts"],
+      "@myapp/core/*": ["packages/core/src/*"],
       "@/application/*": ["packages/core/src/application/*"],
       "@/infrastructure/*": ["packages/core/src/infrastructure/*"],
       "@/domain/*": ["packages/core/src/domain/*"],
@@ -30,8 +30,7 @@
       "@/lib/*": ["src/presentation/web/lib/*"],
       "@/hooks/*": ["src/presentation/web/hooks/*"],
       "@/types/*": ["src/presentation/web/types/*"],
-      "@domain/generated/*": ["packages/core/src/domain/generated/*"],
-      "@cli/*": ["src/*"]
+      "@domain/generated/*": ["packages/core/src/domain/generated/*"]
     },
     "jsx": "react-jsx",
     "allowJs": true,
@@ -45,7 +44,6 @@
   "include": [
     "src/**/*",
     "packages/core/src/**/*",
-    "packages/electron/src/**/*",
     "tests/**/*",
     "types/**/*",
     "vitest.config.ts",
