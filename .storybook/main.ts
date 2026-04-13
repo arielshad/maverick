@@ -37,6 +37,8 @@ const config: StorybookConfig = {
       '@/lib': resolve(__dirname, '../src/presentation/web/lib'),
       '@/hooks': resolve(__dirname, '../src/presentation/web/hooks'),
       '@/types': resolve(__dirname, '../src/presentation/web/types'),
+      // Domain generated types (packages/core/src resolves @/domain/*)
+      '@/domain': resolve(__dirname, '../packages/core/src/domain'),
       // Mock server actions (Node.js/DI deps unavailable in Storybook)
       '@/app/actions': resolve(__dirname, 'mocks/app/actions'),
       // Mock Next.js in Storybook (no Next runtime; avoids process is not defined)
