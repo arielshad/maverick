@@ -5,6 +5,7 @@ import type { Item } from '@/domain/generated/output';
 import { ItemTable } from '@/components/items/item-table';
 import { ItemForm } from '@/components/items/item-form';
 import { createItem, listItems, deleteItem } from '@/app/actions/items';
+import { ChatSidebar } from '@/components/ai';
 
 export default function ItemsPage() {
   const [items, setItems] = useState<Item[]>([]);
@@ -35,6 +36,7 @@ export default function ItemsPage() {
       </div>
       <ItemForm onSubmit={handleCreate} />
       <ItemTable items={items} onDelete={handleDelete} />
+      <ChatSidebar systemPrompt="You are a helpful assistant that can answer questions about items." />
     </div>
   );
 }
