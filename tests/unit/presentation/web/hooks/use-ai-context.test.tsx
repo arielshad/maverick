@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect } from 'vitest';
-import { renderHook } from '@testing-library/react';
+import { act, renderHook } from '@testing-library/react';
 import {
   AIContextProvider,
   useAIContext,
@@ -13,7 +13,7 @@ const wrapper = ({ children }: { children: ReactNode }) => (
 );
 
 describe('useAIContext', () => {
-  it('should register and retrieve context', () => {
+  it('should register and retrieve context', async () => {
     const { result } = renderHook(
       () => {
         useAIContext('items', [{ id: '1', title: 'Test' }]);
@@ -21,6 +21,9 @@ describe('useAIContext', () => {
       },
       { wrapper }
     );
+
+    // Flush effects so the register call completes before asserting
+    await act(async () => undefined);
 
     expect(result.current.items).toEqual([{ id: '1', title: 'Test' }]);
   });
