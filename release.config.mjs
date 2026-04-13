@@ -58,16 +58,10 @@ export default {
     // 4. Publish to npm registry
     '@semantic-release/npm',
 
-    // 5. Create GitHub release (Docker handled by CI workflow with caching)
+    // 5. Create GitHub release
     [
       '@semantic-release/github',
       {
-        assets: [
-          { path: 'CHANGELOG.md', label: 'Changelog' },
-          { path: 'electron-artifacts/*.dmg', label: 'Shep macOS (DMG)' },
-          { path: 'electron-artifacts/*.exe', label: 'Shep Windows (Installer)' },
-          { path: 'electron-artifacts/*.AppImage', label: 'Shep Linux (AppImage)' },
-        ],
         successComment: false,
         failComment: false,
       },
