@@ -2,9 +2,10 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import type { Route } from 'next';
 import { useTheme } from '@/hooks/useTheme';
 
-const navItems = [
+const navItems: { href: Route; label: string }[] = [
   { href: '/', label: 'Home' },
   { href: '/items', label: 'Items' },
   { href: '/settings', label: 'Settings' },
