@@ -3,12 +3,12 @@
  *
  * Provides a `resolve()` helper for server components and API routes to
  * obtain DI-managed instances. The tsyringe container is placed on globalThis
- * by the CLI bootstrap (`shep ui`) or the dev-server (`pnpm dev:web`).
+ * by the dev-server (`pnpm dev:web`) before Next.js starts.
  */
 
 import type { DependencyContainer, InjectionToken } from 'tsyringe';
 
-const CONTAINER_KEY = '__shepContainer';
+const CONTAINER_KEY = '__diContainer';
 
 /**
  * Resolve a dependency from the DI container.
@@ -16,9 +16,9 @@ const CONTAINER_KEY = '__shepContainer';
  * Usage in server components / API routes:
  * ```ts
  * import { resolve } from '@/lib/server-container';
- * import { ListFeaturesUseCase } from '@shepai/core/application/use-cases/features/list-features.use-case';
+ * import { ItemUseCases } from '@myapp/core/application/use-cases/items/item.use-cases';
  *
- * const features = await resolve(ListFeaturesUseCase).execute();
+ * const items = await resolve(ItemUseCases).listItems();
  * ```
  */
 export function resolve<T>(token: InjectionToken<T>): T {
@@ -27,9 +27,7 @@ export function resolve<T>(token: InjectionToken<T>): T {
     | undefined;
 
   if (!container) {
-    throw new Error(
-      'DI container not available. Ensure the CLI bootstrap or dev-server has initialized it.'
-    );
+    throw new Error('DI container not available. Ensure the dev-server has initialized it.');
   }
 
   return container.resolve(token);

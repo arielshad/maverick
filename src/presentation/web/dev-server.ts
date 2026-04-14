@@ -51,7 +51,7 @@ async function main() {
   // Initialize DI container (database + migrations)
   try {
     initializeContainer();
-    (globalThis as Record<string, unknown>).__shepContainer = container;
+    (globalThis as Record<string, unknown>).__diContainer = container;
   } catch (error) {
     console.warn('[dev-server] DI initialization failed:', error);
   }

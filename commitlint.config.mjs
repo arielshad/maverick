@@ -20,7 +20,7 @@
  *   revert   - Revert previous commit
  *
  * Scopes (optional):
- *   shep-kit, web, api, domain, agents, tsp, deps, config, dx, release, ci
+ *   web, api, domain, agents, tsp, deps, config, dx, release, ci
  *
  * Examples:
  *   feat(web): add new dashboard page
@@ -62,7 +62,6 @@ export default {
       1, // Warning, not error
       'always',
       [
-        'shep-kit', // Shep-kit skills and workflow
         'web', // Web UI
         'api', // API layer
         'domain', // Domain entities and services

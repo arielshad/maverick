@@ -1,5 +1,5 @@
 /**
- * ESLint config for @shepai/web package
+ * ESLint config for @myapp/web package
  *
  * Extends root config and adds web-specific ignores.
  * Uses ESLint 9 flat config format.

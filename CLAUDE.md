@@ -6,14 +6,6 @@ Guidance for Claude Code working in this repository.
 
 `@myapp/app` — Clean Architecture TypeScript monorepo with Next.js, TypeSpec, and AI integration. Provides a production-ready foundation for building web applications with clean separation of concerns, AI agent integration, and strong type safety.
 
-## Spec Workflow
-
-**All feature work MUST begin with `/shep-kit:new-feature`.** This invokes the skills system to guide spec creation before implementation begins.
-
-`/shep-kit:new-feature → /shep-kit:research → /shep-kit:plan → /shep-kit:implement → /shep-kit:commit-pr`
-
-Specs live in `specs/NNN-feature-name/`. **Edit YAML only — Markdown is auto-generated.**
-
 ## Commands
 
 | Command               | Purpose                              |
@@ -44,7 +36,6 @@ Clean Architecture — four layers in `packages/core/src/` (dependencies point i
 - **MANDATORY — TypeSpec-first**: Domain models defined in `tsp/`. Run `pnpm tsp:compile` to generate `packages/core/src/domain/generated/output.ts`. Never edit generated files. See [typespec-guide](./docs/development/typespec-guide.md).
 - **MANDATORY — Agent resolution**: No component may hardcode an agent type. All resolution flows through `IAgentExecutorProvider`. See [AGENTS.md](./AGENTS.md).
 - **MANDATORY — Storybook stories**: Every web UI component MUST have a colocated `.stories.tsx` file. Commits without stories will be rejected.
-- **MANDATORY — Spec-driven**: All features start with `/shep-kit:new-feature`. No implementation without a spec.
 - **MANDATORY — Own every failure**: You are the ONLY developer. Every test failure, CI failure, and security scan failure is YOUR responsibility. NEVER use the words "unrelated", "pre-existing", or "not our changes". See [integrity rules](./.claude/rules/integrity.md).
 - **MANDATORY — Read LESSONS.md**: You MUST read `LESSONS.md` at the start of every session before writing any code. It contains hard-won lessons from past mistakes. Ignoring it means repeating failures that have already been solved.
 
@@ -53,7 +44,7 @@ Clean Architecture — four layers in `packages/core/src/` (dependencies point i
 [Conventional Commits](https://www.conventionalcommits.org/): `<type>(<scope>): <subject>`
 
 | Types  | feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert   |
-| Scopes | shep-kit, web, api, domain, agents, tsp, deps, config, dx, release, ci   |
+| Scopes | web, api, domain, agents, tsp, deps, config, dx, release, ci             |
 
 ## Key Docs
 

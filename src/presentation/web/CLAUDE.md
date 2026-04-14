@@ -33,7 +33,7 @@ pnpm dev:cli ui
 | ------------------ | ------------------------------------------------------- | ------------------------------------------------------- |
 | Entry point        | `dev-server.ts`                                         | `cli/index.ts` -> `ui.command.ts` -> `WebServerService` |
 | Port               | 3000                                                    | 4050                                                    |
-| DI container       | Set on `globalThis.__shepContainer` in dev-server.ts:73 | Set in cli/index.ts:76                                  |
+| DI container       | Set on `globalThis.__diContainer` in dev-server.ts      | Set in cli/index.ts                                     |
 | WebSocket upgrades | Forwarded (HMR works)                                   | NOT forwarded in `WebServerService`                     |
 | Next.js mode       | Always dev                                              | dev when run from source, prod when installed           |
 
