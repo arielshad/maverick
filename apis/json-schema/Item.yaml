@@ -1,0 +1,19 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: Item.yaml
+type: object
+properties:
+  title:
+    type: string
+    description: Human-readable title
+  description:
+    type: string
+    description: Optional longer description
+  status:
+    $ref: ItemStatus.yaml
+    description: Current lifecycle status
+required:
+  - title
+  - status
+allOf:
+  - $ref: BaseEntity.yaml
+description: Example domain entity demonstrating the full architecture stack
